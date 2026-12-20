@@ -65,6 +65,27 @@ loaded by any agent that supports system prompts — and ships first-class integ
 
 ---
 
+## Architecture diagram
+
+```text
+ WHAT <intent> ─▶ category + name + template base (Phase 1)
+        │
+        ▼  INIT (zero interactivity)
+ ┌──────────────────────────────────────────────────────────────┐
+ │ STAGE-100…700                                                │
+ │  intent ─▶ source refresh (@latest + SPEC-SNAPSHOT) ─▶      │
+ │  anatomy ─▶ scaffold ─▶ VERIFICATION GAUNTLET ─▶ publish ─▶ │
+ │  profile sync (both copies, byte-identical)                  │
+ └──────────────────────────────────────────────────────────────┘
+        │
+        ▼
+ Published org skill: PR merge → annotated SemVer tag →
+ npx skills add hash == repo hash → profile + site registered
+   STAGE-999: SUCCESS_DELIVERY   /   BURNOUT-000: INTENT_DRIFT
+```
+
+---
+
 ## Requirements
 
 - Any agent capable of loading a system prompt (or the `skills` CLI).
